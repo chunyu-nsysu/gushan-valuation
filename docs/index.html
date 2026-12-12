@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鼓山住宅估價｜2026 年 12 月</title>
+<meta name="description" content="高雄市鼓山區住宅估價專題：以 2026 年 12 月為估價時間，查看單價、總價參考區間與近期相似成交。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root{--primary:#17624E;--primary-dark:#0f4a3a;--bg:#FBFAF6;--bg2:#EDF4EE;--text:#1B342C;--muted:#5d6f68;--line:#d9e3dc;
+    --info-bg:#e8f1f8;--info-text:#1d4466;--warn-bg:#fdf5dd;--warn-text:#6b5212;--err-bg:#fbe9e7;--err-text:#7d2a1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;line-height:1.65;font-size:16px}
+  main{max-width:736px;margin:0 auto;padding:48px 20px 72px}
+  .eyebrow{color:var(--muted);font-size:14px;margin:0 0 4px}
+  h1{font-size:2.3rem;line-height:1.2;margin:0 0 16px;font-weight:700;letter-spacing:.01em}
+  h2{font-size:1.4rem;margin:28px 0 12px;font-weight:650}
+  p{margin:0 0 12px}
+  .note{border-radius:8px;padding:14px 16px;margin:12px 0;font-size:15px}
+  .note.info{background:var(--info-bg);color:var(--info-text)}
+  .note.warn{background:var(--warn-bg);color:var(--warn-text)}
+  .note.err{background:var(--err-bg);color:var(--err-text)}
+  form{border:1px solid var(--line);border-radius:10px;padding:4px 20px 20px;margin:20px 0;background:#fff}
+  form h2{margin-top:18px}
+  .row{display:grid;gap:14px;margin-bottom:12px}
+  .r2{grid-template-columns:1fr 1fr}.r4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:560px){.r4{grid-template-columns:1fr 1fr}.r2{grid-template-columns:1fr}}
+  label{display:block;font-size:14px;margin-bottom:4px}
+  .help{display:inline-block;margin-left:4px;color:var(--muted);cursor:help;font-size:13px;border:1px solid var(--line);border-radius:50%;width:17px;height:17px;line-height:15px;text-align:center}
+  select,input{width:100%;font:inherit;color:var(--text);background:var(--bg2);border:1px solid transparent;border-radius:8px;padding:8px 10px;min-height:42px}
+  select:focus,input:focus{outline:none;border-color:var(--primary);background:#fff}
+  input:invalid{border-color:#c0392b}
+  button{font:inherit;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;margin-top:6px}
+  button:hover{background:var(--primary-dark)}
+  button:disabled{opacity:.5;cursor:wait}
+  .metric{margin:8px 0 14px}
+  .metric .k{font-size:14px;color:var(--muted)}
+  .metric .v{font-size:2rem;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums}
+  .metrics2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .metrics2 .v{font-size:1.5rem}
+  @media (max-width:560px){.metrics2{grid-template-columns:1fr}.metric .v{font-size:1.6rem}}
+  .caption{color:var(--muted);font-size:14px;margin:6px 0 12px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+  th{background:var(--bg2);font-weight:600}
+  th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+  tr:last-child td{border-bottom:0}
+  details{border:1px solid var(--line);border-radius:8px;margin-top:28px;background:#fff}
+  summary{padding:12px 16px;cursor:pointer;font-weight:500}
+  details>div{padding:0 16px 8px}
+  a{color:var(--primary)}
+  footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">高雄市鼓山區住宅估價專題　／　B 版預覽</p>
+  <h1>鼓山住宅估價</h1>
+  <p>以 <strong>2026 年 12 月</strong>為估價時間，輸入房屋條件，查看單價、總價參考區間與近期相似成交。</p>
+  <div class="note info" id="dataNote">正在載入模型…</div>
+
+  <form id="estimate" novalidate>
+    <h2>房屋條件</h2>
+    <div class="row r2">
+      <div><label for="road">道路</label><select id="road"></select></div>
+      <div><label for="kind">建物型態</label><select id="kind"><option>住宅大樓</option><option>華廈</option><option>公寓</option></select></div>
+    </div>
+    <div class="row r2">
+      <div><label for="area">建物移轉總坪數<span class="help" title="使用申報整筆移轉坪數，不另扣車位面積。">?</span></label>
+        <input id="area" type="number" min="0.01" step="any" value="45.00" inputmode="decimal"></div>
+      <div><label for="age">2026 年 12 月的屋齡（年）</label><input id="age" type="number" min="0" step="any" value="10.00" inputmode="decimal"></div>
+    </div>
+    <div class="row r2">
+      <div><label for="floor">所在樓層</label><input id="floor" type="number" min="-10" step="1" value="5" inputmode="numeric"></div>
+      <div><label for="floors">總樓層數</label><input id="floors" type="number" min="1" step="1" value="15" inputmode="numeric"></div>
+    </div>
+    <div class="row r4">
+      <div><label for="bed">房數</label><input id="bed" type="number" min="0" step="1" value="3" inputmode="numeric"></div>
+      <div><label for="live">廳數</label><input id="live" type="number" min="0" step="1" value="2" inputmode="numeric"></div>
+      <div><label for="bath">衛浴數</label><input id="bath" type="number" min="0" step="1" value="2" inputmode="numeric"></div>
+      <div><label for="parking">車位數</label><input id="parking" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+    </div>
+    <button type="submit" id="go" disabled>查看估價與相似成交</button>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+
+  <details>
+    <summary>這個區間怎麼來的？</summary>
+    <div>
+      <p>B 版是 11 特徵 Ridge＋XGBoost 殘差模型，用 2024–2025 年和早期已公開的 2026 年成交，共 2,883 筆訓練。</p>
+      <p>7–9 月的 187 筆用於校準區間，10 月起的 25 筆只作後期初檢，平均區間寬 8.92 萬元／坪。 近期成交只作對照，尚未併回重訓。</p>
+      <p>資料來源：<a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener">內政部不動產成交案件實際資訊資料供應系統</a>。</p>
+    </div>
+  </details>
+  <footer>此頁在瀏覽器內直接執行已凍結的 B 版模型，輸入資料不會上傳。估價僅供課程專題展示，不是正式鑑價。
+    完整程式與可重跑資料見 <a href="https://github.com/" id="repoLink">GitHub repo</a>。</footer>
+</main>
+
+<script src="model.js"></script>
+<script>
+(async function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = (x, d) => x.toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+  const fix = (x, d) => x.toFixed(d);
+  const g = x => String(+x.toPrecision(6));
+  const M = window.GushanModel;
+
+  const repo = location.hostname.endsWith("github.io")
+    ? `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/").filter(Boolean)[0] || ""}` : null;
+  if (repo) $("repoLink").href = repo;
+
+  let cfg, booster, comps;
+  try {
+    const [a, b, c] = await Promise.all([
+      fetch("model.json").then(r => { if (!r.ok) throw r; return r.json(); }),
+      fetch("residual.json").then(r => { if (!r.ok) throw r; return r.json(); }),
+      fetch("recent_comparables.csv").then(r => { if (!r.ok) throw r; return r.text(); })]);
+    cfg = a; booster = b; comps = M.parseComparables(c);
+  } catch (e) {
+    $("dataNote").className = "note err";
+    $("dataNote").textContent = "模型檔案載入失敗，請重新整理頁面。";
+    return;
+  }
+
+  $("dataNote").innerHTML = `實價資料更新至 <strong>${esc(cfg.release_cutoff)}</strong> 發布批次；模型口徑下最新成交日 <strong>${esc(cfg.latest_eligible)}</strong>。 12 月估價是以已知資料推估，不是 12 月已成交行情，也不是正式鑑價。`;
+  const roads = Object.keys(cfg.roads).sort();
+  $("road").innerHTML = roads.map(r => `<option${r === "美術東四路" ? " selected" : ""}>${esc(r)}</option>`).join("");
+  $("go").disabled = false;
+
+  const note = (cls, html) => `<div class="note ${cls}">${html}</div>`;
+  const names = {building_area_ping:"建物移轉總坪數",age_years:"屋齡",floor:"所在樓層",total_floors:"總樓層數",
+                 bedrooms:"房數",living_rooms:"廳數",bathrooms:"衛浴數",parking_count:"車位數"};
+
+  function readInputs(){
+    const ids = ["area","age","floor","floors","bed","live","bath","parking"];
+    const ints = new Set(["floor","floors","bed","live","bath","parking"]);
+    const bad = [];
+    const v = {};
+    for (const id of ids) {
+      const el = $(id), x = el.value.trim() === "" ? NaN : Number(el.value);
+      const min = Number(el.min);
+      if (!Number.isFinite(x) || x < min || (ints.has(id) && !Number.isInteger(x))) {
+        bad.push(el.previousElementSibling.firstChild.textContent.trim());
+        el.setCustomValidity("x");
+      } else el.setCustomValidity("");
+      v[id] = x;
+    }
+    return [v, bad];
+  }
+
+  $("estimate").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const out = $("result");
+    const [n, bad] = readInputs();
+    if (bad.length) { out.innerHTML = note("err", `請核對輸入：${esc(bad.join("、"))}。坪數需大於 0，樓層、房數等需為整數且不低於下限。`); return; }
+    const road = $("road").value, kind = $("kind").value, area = n.area;
+    const values = {road_name:road, building_type:kind, building_area_ping:area, age_years:n.age,
+      floor:n.floor, total_floors:n.floors, bedrooms:n.bed, living_rooms:n.live, bathrooms:n.bath,
+      parking_count:n.parking, trade_time:2026 + 11/12};
+    const support = cfg.roads[road][kind] || 0;
+    const outside = Object.entries(cfg.ranges).filter(([k,[lo,hi]]) => !(lo <= values[k] && values[k] <= hi)).map(([k]) => names[k]);
+    let html = "";
+    if (n.floor === 0 || n.floor > n.floors) {
+      html += note("err", "請核對所在樓層：不可為 0，也不可超過總樓層數。");
+    } else if (outside.length || support < 5) {
+      let msg = outside.length ? outside.join("、") + "超出訓練資料範圍。" : "";
+      if (support < 5) msg += `「${road}・${kind}」在訓練期只有 ${support} 筆。`;
+      html += note("warn", "參考資料不足，先不顯示價格。" + esc(msg));
+    } else {
+      const point = M.predict(values, cfg, booster);
+      if (!(point > 0) || !Number.isFinite(point)) {
+        html += note("warn", "模型未能產出有效估價。");
+      } else {
+        const lo = Math.max(0, point - cfg.radius), hi = point + cfg.radius;
+        const pct = Math.round(cfg.late_hits / cfg.late_n * 100);
+        html += `<h2>估價結果</h2>
+          <div class="metric"><div class="k">整筆總價參考區間（含車位）</div><div class="v">${fmt(lo*area,0)}–${fmt(hi*area,0)} 萬元</div></div>
+          <div class="metrics2">
+            <div class="metric"><div class="k">每坪參考區間</div><div class="v">${fix(lo,2)}–${fix(hi,2)} 萬元／坪</div></div>
+            <div class="metric"><div class="k">每坪模型估價</div><div class="v">${fix(point,2)} 萬元／坪</div></div>
+          </div>
+          <p class="caption">單價上下限 × ${g(area)} 坪＝整筆總價區間，不另加車位價。 同路名、同建物型態的訓練樣本：${support} 筆。</p>
+          ${note("warn", `區間半寬 ±${fix(cfg.radius,2)} 萬元／坪。10 月起的後期初檢僅 ${cfg.late_n} 筆，${cfg.late_hits} 筆涵蓋（${pct}%）；不代表已驗證達 80%。`)}`;
+      }
+    }
+    html += "<h2>近期相似成交</h2>";
+    const [, nearby] = M.getComparables(comps, values);
+    if (!nearby.length) {
+      html += note("info", "沒有找到符合條件的近期案例。");
+    } else {
+      const sameN = nearby.filter(r => r.road_name === road).length;
+      html += sameN >= 3 ? `<p class="caption">同路名 ${sameN} 筆。</p>`
+        : `<p class="caption">同路名相似成交只有 ${sameN} 筆；下表共 ${nearby.length} 筆，若有其他路名，僅供區內比較，不視為同一路段行情。</p>`;
+      const R = M.npRound;
+      html += `<div class="tablewrap"><table><thead><tr><th>成交月</th><th>道路</th><th>建物型態</th><th>坪數</th><th>屋齡</th><th>車位</th><th>每坪單價</th><th>整筆總價</th></tr></thead><tbody>` +
+        nearby.map(r => `<tr><td>${esc(r.transaction_date.slice(0,7))}</td><td>${esc(r.road_name)}</td><td>${esc(r.building_type)}</td>
+          <td>${R(r.building_area_ping,1)}</td><td>${R(r.age_years,1)}</td><td>${Math.trunc(r.parking_count)}</td>
+          <td>${R(r.unit_price,2)}</td><td>${fmt(Math.trunc(R(r.unit_price*r.building_area_ping,0)),0)}</td></tr>`).join("") +
+        `</tbody></table></div>
+        <p class="caption">單價：萬元／坪；總價：萬元。候選須為同型態、同車位數、坪數差在 30% 內、屋齡差不超過 12 年。先列同路名，再按條件相似程度排序。這些案例不會事後改動模型估值。</p>`;
+    }
+    out.innerHTML = html;
+    out.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+</script>
+</body>
+</html>
