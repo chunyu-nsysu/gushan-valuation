@@ -1,0 +1,5 @@
+﻿實驗,超參數
+A 一次切分，10 項特徵,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 1.0, 'n_estimators_final': 500, '驗證MAE': 6.383}"
+B 一次切分，11 項特徵,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 1.0, 'n_estimators_final': 500, '驗證MAE': 4.6169}"
+C 滾動第 1 輪，11 項特徵,"{'max_depth': None, 'min_samples_leaf': 1, 'max_features': 0.6, 'n_estimators_final': 500, '驗證MAE': 3.5003}"
+C 滾動第 2 輪，11 項特徵,"{'max_depth': 20, 'min_samples_leaf': 1, 'max_features': 0.6, 'n_estimators_final': 500, '驗證MAE': 4.6248}"

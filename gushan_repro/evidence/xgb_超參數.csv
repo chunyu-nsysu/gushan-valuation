@@ -1,0 +1,5 @@
+﻿index,實驗,超參數
+0,A 一次切分，10 項特徵,"{'max_depth': 8, 'learning_rate': 0.1, 'n_estimators': 1000, 'min_child_weight': 5, '驗證MAE': 6.2547}"
+1,B 一次切分，11 項特徵,"{'max_depth': 4, 'learning_rate': 0.05, 'n_estimators': 1000, 'min_child_weight': 5, '驗證MAE': 4.3124}"
+2,C 滾動第 1 輪，11 項特徵,"{'max_depth': 4, 'learning_rate': 0.05, 'n_estimators': 1000, 'min_child_weight': 1, '驗證MAE': 3.0838}"
+3,C 滾動第 2 輪，11 項特徵,"{'max_depth': 6, 'learning_rate': 0.1, 'n_estimators': 600, 'min_child_weight': 1, '驗證MAE': 4.3682}"
